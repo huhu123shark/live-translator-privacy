@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy Policy — Live Translator</title>
+  <meta name="description" content="Official Privacy Policy for the Live Translator Chrome extension (Manifest V3 — Free Public Beta)." />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --accent: #2563eb;
+      --border: #e5e7eb;
+      --code-bg: #f3f4f6;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.65;
+      color: var(--text);
+      background: var(--bg);
+    }
+    .wrap { max-width: 860px; margin: 0 auto; padding: 32px 20px 64px; }
+    header.hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 60%, #0ea5e9 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 40px 32px;
+      box-shadow: 0 18px 40px -18px rgba(2, 6, 23, 0.8);
+    }
+    header.hero h1 { margin: 0 0 8px; font-size: 1.9rem; line-height: 1.2; }
+    header.hero p { margin: 4px 0; opacity: 0.92; }
+    header.hero .badge {
+      display: inline-block;
+      margin-top: 14px;
+      font-size: 0.8rem;
+      letter-spacing: 0.02em;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.28);
+    }
+    main {
+      background: var(--card);
+      border-radius: 18px;
+      margin-top: 24px;
+      padding: 8px 32px 32px;
+      box-shadow: 0 18px 40px -24px rgba(2, 6, 23, 0.6);
+    }
+    section { padding-top: 26px; border-top: 1px solid var(--border); }
+    section:first-of-type { border-top: none; }
+    h2 { font-size: 1.2rem; margin: 0 0 10px; color: #111827; }
+    p { margin: 0 0 12px; }
+    ul { margin: 0 0 14px; padding-left: 22px; }
+    li { margin-bottom: 8px; }
+    strong { color: #111827; }
+    code {
+      background: var(--code-bg);
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-size: 0.9em;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    a { color: var(--accent); }
+    .highlight {
+      background: #eff6ff;
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin: 0 0 16px;
+    }
+    footer {
+      margin-top: 28px;
+      text-align: center;
+      color: #cbd5e1;
+      font-size: 0.88rem;
+    }
+    footer a { color: #93c5fd; }
+    @media (max-width: 560px) {
+      header.hero { padding: 30px 22px; }
+      header.hero h1 { font-size: 1.5rem; }
+      main { padding: 4px 20px 24px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <h1>Privacy Policy — Live Translator</h1>
+      <p><strong>Applies to:</strong> Live Translator Chrome Extension (Manifest V3 — Free Public Beta)</p>
+      <p><strong>Last updated:</strong> December 2026</p>
+      <span class="badge">100% local, on-device AI processing</span>
+    </header>
+
+    <main>
+      <section>
+        <h2>1. Overview &amp; Privacy-First Commitment</h2>
+        <p>Live Translator is designed around <strong>100% local, on-device AI processing</strong>. The extension generates real-time synchronized subtitles, optional translations, and interactive vocabulary flashcards directly inside your browser using WebCodecs, Web Audio API, WebGPU, and WebAssembly (WASM).</p>
+        <div class="highlight">
+          <p style="margin:0">In this Free Public Beta release:</p>
+          <ul style="margin:8px 0 0">
+            <li><strong>No user account is required.</strong></li>
+            <li><strong>No personal data is collected, sold, or shared.</strong></li>
+            <li><strong>No audio, video, transcripts, subtitles, or browsing history are ever transmitted to our servers or any third-party analytics/telemetry service.</strong></li>
+          </ul>
+        </div>
+      </section>
+
+      <section>
+        <h2>2. How Media &amp; Audio Are Processed</h2>
+        <p>When you manually enable Live Translator on a video player:</p>
+        <ul>
+          <li>The extension captures the HTML5 <code>&lt;video&gt;</code> audio and video streams strictly inside your browser tab (<code>captureStream()</code> + WebCodecs / <code>MediaRecorder</code>) to create a short local time-shift buffer (DVR) so subtitles appear in sync with spoken dialogue.</li>
+          <li>Audio frames are converted to 16 kHz mono PCM locally and passed to the extension's sandboxed offscreen AI worker (<code>offscreen.html</code>) running <strong>Whisper</strong> via <code>transformers.js</code> (WebGPU with automatic WASM fallback).</li>
+          <li>All audio buffers are kept strictly in temporary memory, aggressively trimmed to a bounded sliding window, and discarded immediately when you disable Live Translator or close the tab.</li>
+          <li>No audio or video recording is ever uploaded to any external server or written permanently to disk.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>3. External Network Connections (Strict &amp; Transparent)</h2>
+        <p>Live Translator makes only two types of network requests, both strictly initiated by your usage of the extension:</p>
+        <ul>
+          <li><strong>AI Model Downloads (Hugging Face):</strong> The first time you run transcription or enable local neural translation, the extension downloads open-source ONNX model weights (e.g., <code>onnx-community/whisper-*</code> and optional <code>Xenova/opus-mt-*</code> / <code>Xenova/nllb-200-distilled-600M</code> translation weights) from Hugging Face (<code>huggingface.co</code> and its CDN). Downloaded weights are cached locally by Chrome so subsequent sessions run offline on your device without re-downloading. Only standard HTTPS file requests for public model weights are sent; no audio, video, page URLs, or personal identifiers are transmitted.</li>
+          <li><strong>Optional Local AnkiConnect Sync (<code>http://127.0.0.1:8765</code>):</strong> Only when you explicitly click <strong>"AnkiConnect Sync (localhost:8765)"</strong> in the extension popup, the extension sends your saved vocabulary cards to the AnkiConnect plugin running locally on your own computer (<code>127.0.0.1:8765</code>, loopback only). This request never leaves your machine. Alternatively, you can export your saved vocabulary as a local <code>.csv</code> file with zero network requests.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>4. Data Stored Locally on Your Device</h2>
+        <p>Live Translator uses Chrome's local storage (<code>chrome.storage.local</code>) exclusively to save:</p>
+        <ul>
+          <li>Your extension preferences (source/target language, Whisper model choice, DVR buffer delay, subtitle appearance/position, live chat delay toggle).</li>
+          <li>Vocabulary words and context sentences that you explicitly click to save while watching videos.</li>
+        </ul>
+        <p>All stored data remains strictly on your device. You can delete your saved vocabulary at any time using the <strong>"Clear vocabulary"</strong> button in the popup, or remove all extension data completely by uninstalling Live Translator from Chrome.</p>
+      </section>
+
+      <section>
+        <h2>5. Permissions Used</h2>
+        <p>Live Translator requests only the permissions strictly necessary for its single purpose:</p>
+        <ul>
+          <li><code>offscreen</code>: Run local WebGPU / WebAssembly Whisper speech recognition and translation in a dedicated MV3 offscreen document without blocking the host video page.</li>
+          <li><code>storage</code>: Persist your subtitle preferences and saved vocabulary words locally (<code>chrome.storage.local</code>), and track active tab session ownership in memory (<code>chrome.storage.session</code>).</li>
+          <li><code>unlimitedStorage</code>: Allow Chrome to cache local AI model weights (150 MB – 1.5 GB depending on the selected Whisper checkpoint) and your saved vocabulary cards without hitting the default 5 MB storage quota.</li>
+          <li><strong>Host permissions</strong> (<code>https://huggingface.co/*</code>, <code>https://*.huggingface.co/*</code>, <code>https://*.hf.co/*</code>): Used strictly to download public open-source ONNX model weights from Hugging Face on demand and cache them locally.</li>
+          <li><strong>Optional host permission</strong> (<code>http://127.0.0.1/*</code>): Requested on demand via Chrome's runtime permission prompt only when you explicitly click <strong>AnkiConnect Sync (localhost:8765)</strong> in the popup, to communicate strictly with AnkiConnect on your own machine (<code>127.0.0.1:8765</code>).</li>
+          <li><strong>Content scripts</strong> (<code>&lt;all_urls&gt;</code> top-level frames, plus <code>twitch.tv</code>, <code>youtube.com</code>, and <code>kick.com</code> frames for live chat): Attach the opt-in subtitle toggle, DVR overlay, and synchronized anti-spoiler delayed live chat (including YouTube Live's embedded <code>live_chat</code> iframe) on pages where you watch HTML5 videos.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>6. Children's Privacy</h2>
+        <p>Live Translator does not knowingly collect any personal information from anyone, including children under 13 (or the applicable age of digital consent in your jurisdiction).</p>
+      </section>
+
+      <section>
+        <h2>7. Changes to This Policy</h2>
+        <p>If future versions of Live Translator introduce optional cloud accounts or synchronization features, this Privacy Policy will be updated transparently prior to release and any cloud features will remain clearly disclosed.</p>
+      </section>
+
+      <section>
+        <h2>8. Contact</h2>
+        <p>For privacy questions or support regarding the Live Translator Free Public Beta, please contact: <a href="mailto:hugues.jouhaud@gmail.com">hugues.jouhaud@gmail.com</a>.</p>
+      </section>
+    </main>
+
+    <footer>
+      &copy; 2026 Live Translator — This page is the official Privacy Policy referenced by the Chrome Web Store listing.
+    </footer>
+  </div>
+</body>
+</html>
